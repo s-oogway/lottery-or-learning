@@ -73,8 +73,8 @@ def lottery_test(scores) -> LotteryResult:
 def p_new_best(n: int, m: int, theta: float = 1.0) -> float:
     """P(at least one new best in the next m evaluations after n).
 
-    theta=1 is the lottery: m/(n+m), whatever the score distribution and however
-    long the current dry spell is.
+    theta=1 is the lottery without ties: m/(n+m), whatever the score distribution
+    and however long the current dry spell is.
     """
     return -math.expm1(math.lgamma(n + m) - math.lgamma(n)
                        + math.lgamma(n + theta) - math.lgamma(n + m + theta))
@@ -103,8 +103,11 @@ def split_records(scores) -> float:
     A score that equals the running best, as its k-th copy, counts 1/k.
     Without ties this is the ordinary number of records.
     """
+    x = np.asarray(scores, float)
+    if np.isnan(x).any():
+        raise ValueError("scores contain NaN; drop or impute failed evaluations first")
     best, copies, total = -math.inf, 0, 0.0
-    for v in np.asarray(scores, float):
+    for v in x:
         if v > best:
             best, copies, total = v, 1, total + 1
         elif v == best:
@@ -132,7 +135,10 @@ def drift_test(runs, draws: int = 100_000, seed: int = 0) -> DriftResult:
     It false-alarms when undirected change itself pushes scores up, e.g. when
     runs start next to a hard lower limit. It is conservative when most changes
     are harmful. Raw counts must not be tested directly: ties at the bottom hide
-    worsts and make even a pure lottery look directed.
+    worsts and make even a pure lottery look directed. Splitting ties removes
+    that bias on average, but when nearly all scores sit at the minimum (90% or
+    more, or pass/fail scores) a pure lottery is still rejected up to about 14%
+    of the time at the 5% level. Do not use it on such logs.
     """
     runs = [np.asarray(x, float) for x in runs]
     d = np.array([split_records(x) - split_records(-x) for x in runs])

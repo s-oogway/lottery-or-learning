@@ -9,9 +9,9 @@ Agents that search for better code, prompts or models are usually judged by thei
 ## What we found
 
 1. **Most public runs do more than draw tickets.** After removing doubtful logs, 51 [autoresearch](https://github.com/karpathy/autoresearch) logs from GitHub set 3.0 times as many new bests as a lottery would. Three of the four systems in the EvoTrace dataset set 1.3 to 2.0 times as many. EvoX is the weak case (p = .017): its effect disappears once the first quarter of each run is dropped.
-2. **The fourth EvoTrace system, ShinkaEvolve, looked like a lottery, and there was a reason.** The bridge that connects it to SkyDiscover never writes a file called `correct.json`. ShinkaEvolve then marks every program as incorrect, picks what to change at random, leaves the score out of the prompt, and asks the model to fix a bug each time. All 18 ShinkaEvolve runs in EvoTrace ran this way. The test singled this system out before we had opened its raw logs.
+2. **The fourth EvoTrace system, ShinkaEvolve, looked like a lottery, and there was a reason.** The bridge that connects it to SkyDiscover never writes a file called `correct.json`. ShinkaEvolve then marks every program as incorrect, picks what to change at random, leaves the score field out of the prompt, and asks the model to fix a bug each time. All 18 ShinkaEvolve runs in EvoTrace ran this way. The test singled this system out before we had opened its raw logs.
 3. **Adding that one file changes the behaviour.** We ran the real ShinkaEvolve on a toy task with a random-change generator in place of the LLM: 20 seeds, with and without the file.
-4. **In EvoTrace, late progress depends on the task.** In the second half of each run (about 44 successful tries), math runs were still improving: 247 new bests, 201 new worsts, p < .001. Runs on ALE-Bench coding contests were not: 141 and 189.
+4. **In EvoTrace, late progress depends on the task.** In the second half of each run (about 44 successful tries), the 47 math runs were still improving: 247 new bests, 201 new worsts, p < .001 with ties split. The 40 runs on ALE-Bench coding contests were not: 141 and 189, p = .99. (Each half's first try counts as both.)
 
 | | Programs marked correct | New bests vs a lottery | Runs that beat the lottery test | Median best score (max 10) |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ All p-values are one-sided and not corrected for the number of comparisons.
 
 | Simulated search | Lottery test fires (1 run) | Drift test fires (20 runs) |
 |---|---|---|
-| Independent draws | 5% | 5% |
+| Independent draws | 4% | 5% |
 | Independent draws, many ties | 2% | 4% |
 | Builds on a random earlier try | 27% | 4% |
 | Builds on the last try | 56% | 4% |
@@ -57,7 +57,8 @@ All p-values are one-sided and not corrected for the number of comparisons.
 
 ## Limits
 
-- **A pass is not proof of learning.** The drift test assumes that, without selection, a run is as likely to go up as down. If runs start at a hard floor, or random changes tend to raise the score, it fires with no selection at all (last row above). An evaluator that gets easier, or better hardware mid-run, does the same. One reassuring sign: the ShinkaEvolve runs with selection off, on EvoTrace tasks, show no excess of bests (71 and 68).
+- **A pass is not proof of learning.** The drift test assumes that, without selection, a run is as likely to go up as down. If runs start at a hard floor, or random changes tend to raise the score, it fires with no selection at all (last row above). An evaluator that gets easier, or better hardware mid-run, does the same. One reassuring sign: the ShinkaEvolve runs with selection off, on EvoTrace tasks, show no excess of bests (71 and 68; with ties split, bests are 0.4 behind; p = .52).
+- **It does not suit pass/fail or nearly constant scores.** When 90% or more of the scores sit at the minimum, the drift test rejects a pure lottery up to about 14% of the time instead of 5%. No log used here is close to that. The tool prints a warning.
 - **Autoresearch logs are uneven.** The 79 usable logs come from 31 GitHub accounts. We removed 7 that seem to list only kept experiments and 26 with a sudden jump that could be a changed setup (5 are both), which leaves 51. Counting each account once, the result holds (22 accounts, p = .001).
 - **One short run says little.** With 100 tries, only strong learners are caught 80% of the time.
 - **The drift test, the second-half result and the math/contest split came after the main results.** The lottery test and its hypotheses were [pre-registered](notes/02%20Preregistration.md). Two of those five hypotheses, about dry spells and forecasting, were not supported on EvoTrace. An [audit by Gemini Neon](audit/) failed an earlier version, which mishandled ties in the drift test and wrongly said that all EvoTrace progress stops halfway.

@@ -72,7 +72,10 @@ def main(argv=None):
         print("With fewer than 5 runs this cannot tell learning from drift: scores that wander without any selection also pass it.")
         return
     d = drift_test(runs)
-    print(f"Drift test:   {d.bests} new bests against {d.worsts} new worsts, p = {d.p:.3g}.")
+    print(f"Drift test:   excess of new bests over new worsts, ties split: {d.excess:+.1f}, p = {d.p:.3g} (untied counts: {d.bests} and {d.worsts}).")
+    sparse = sum(len(set(x)) < 5 or x.count(min(x)) >= .9 * len(x) for x in runs)
+    if sparse:
+        print(f"WARNING: {sparse} runs have almost no distinct scores. The drift test false-alarms on such logs.")
     if d.p < .05:
         print("=> The search moves in the right direction, beyond luck and beyond aimless drift.")
         print("   Not valid if runs start next to a hard lower limit, or if the evaluator changed during the run.")

@@ -63,6 +63,9 @@ class Drift(unittest.TestCase):
         x = [0, 0, 1, 1, 1, 0]   # random tie-breaking, enumerated: every order of the copies equally likely
         brute = np.mean([record_flags(np.array(x) + 1e-3 * np.array(e)).sum() for e in itertools.permutations(range(6))])
         self.assertAlmostEqual(split_records(x), brute)
+    def test_split_records_rejects_nan(self):
+        from lottery_or_learning import split_records
+        with self.assertRaises(ValueError): split_records([1.0, float("nan"), 2.0])
     def test_drift_is_not_learning(self):
         """no selection: the lottery test is fooled, the drift test is not"""
         from lottery_or_learning import drift_test

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lottery-or-learning"
 version = "0.1.0"
-description = "Exact tests: is an AI search agent learning, or drawing lottery tickets?"
+description = "Tests from the score log alone: is an AI search agent learning, or drawing lottery tickets?"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
