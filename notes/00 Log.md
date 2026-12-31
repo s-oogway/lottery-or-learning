@@ -29,3 +29,4 @@ See [[01 Candidates]].
 - 14:57 Stress test: drift result survives dropping the first 25% (3 working EvoTrace backends p=.0003; EvoX alone does not, p=.68) and dropping level-shift logs. **New, exploratory:** in the second half those backends show no direction (388 bests, 390 worsts, p=.54); autoresearch still does (539 vs 291).
 - 14:57 Wrote README, Findings, tool, upstream drafts. Nothing posted outside the private repo. See [[Findings]].
 - 14:58 Clean-clone check failed on the figure: causal values had been added by hand. Moved into script 11.
+- 14:59 Fresh clone from GitHub: tests pass, all offline scripts rerun with identical outputs (see commit).
