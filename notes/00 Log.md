@@ -30,3 +30,4 @@ See [[01 Candidates]].
 - 14:57 Wrote README, Findings, tool, upstream drafts. Nothing posted outside the private repo. See [[Findings]].
 - 14:58 Clean-clone check failed on the figure: causal values had been added by hand. Moved into script 11.
 - 14:59 Fresh clone from GitHub: tests pass, all offline scripts rerun with identical outputs (see commit).
+- 15:05 Owner asked for an outside audit by Gemini Neon (Antigravity), and if it passes, for Neon to write the official documents. Brief and pass rule committed before the audit: `audit/BRIEF.md`.
