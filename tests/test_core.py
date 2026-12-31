@@ -29,4 +29,21 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(r.expected, sum(1/i for i in range(1, 101)))
     def test_nan(self):
         with self.assertRaises(ValueError): lottery_test([1, float("nan")])
-unittest.main()
+
+class CLI(unittest.TestCase):
+    def run_cli(self, text, *args):
+        import tempfile, io, contextlib, os
+        from lottery_or_learning.__main__ import main
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False) as f: f.write(text)
+        o = io.StringIO()
+        with contextlib.redirect_stdout(o): main([f.name, *args])
+        os.unlink(f.name); return o.getvalue()
+    def test_minimize_crash_and_baseline(self):
+        t = "id\tloss\n" + "\n".join(f"{i}\t{v}" for i, v in enumerate([9, 5, 0, 4, 6, "crash", 3, 7]))
+        o = self.run_cli(t, "--column", "loss", "--minimize", "--fail-at-or-below", "0")
+        self.assertIn("evaluations        7   (2 failed)", o); self.assertIn("new bests          3 ", o)
+    def test_censored_log_warns(self):
+        o = self.run_cli("s\n" + "\n".join(map(str, range(30))), "--column", "s"); self.assertIn("WARNING", o)
+
+if __name__ == "__main__":
+    unittest.main()

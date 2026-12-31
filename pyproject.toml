@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "lottery-or-learning"
+version = "0.1.0"
+description = "Exact tests: is an AI search agent learning, or drawing lottery tickets?"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["numpy"]
+[project.scripts]
+lottery-or-learning = "lottery_or_learning.__main__:main"
+[tool.setuptools.packages.find]
+where = ["src"]
