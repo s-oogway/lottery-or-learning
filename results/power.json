@@ -1,0 +1,82 @@
+{
+ "lottery normal|30": {
+  "reject": 0.014,
+  "ratio": 0.9937453788706863
+ },
+ "lottery cauchy|30": {
+  "reject": 0.018,
+  "ratio": 0.9929944377783406
+ },
+ "lottery 40% fails|30": {
+  "reject": 0.031,
+  "ratio": 1.000127794998989
+ },
+ "lottery 6 levels|30": {
+  "reject": 0.026,
+  "ratio": 1.01163474191428
+ },
+ "drift 1sd|30": {
+  "reject": 0.082,
+  "ratio": 1.2425571941345308
+ },
+ "drift 2sd|30": {
+  "reject": 0.182,
+  "ratio": 1.4846105395672649
+ },
+ "drift 4sd|30": {
+  "reject": 0.578,
+  "ratio": 1.970219112617424
+ },
+ "hill-climb D=5|30": {
+  "reject": 0.971,
+  "ratio": 3.1156545921419223
+ },
+ "hill-climb D=20|30": {
+  "reject": 0.992,
+  "ratio": 3.349197271861406
+ },
+ "hill-climb D=5, 40% fails|30": {
+  "reject": 0.92,
+  "ratio": 2.506218180142611
+ },
+ "lottery normal|100": {
+  "reject": 0.046,
+  "ratio": 0.9979994674371913
+ },
+ "lottery cauchy|100": {
+  "reject": 0.047,
+  "ratio": 1.0064815954200457
+ },
+ "lottery 40% fails|100": {
+  "reject": 0.037,
+  "ratio": 1.0014853293466148
+ },
+ "lottery 6 levels|100": {
+  "reject": 0.022,
+  "ratio": 1.0054304979651092
+ },
+ "drift 1sd|100": {
+  "reject": 0.166,
+  "ratio": 1.2389690124046415
+ },
+ "drift 2sd|100": {
+  "reject": 0.388,
+  "ratio": 1.5370001456203837
+ },
+ "drift 4sd|100": {
+  "reject": 0.785,
+  "ratio": 2.0771574776194193
+ },
+ "hill-climb D=5|100": {
+  "reject": 0.995,
+  "ratio": 4.217738139474274
+ },
+ "hill-climb D=20|100": {
+  "reject": 1.0,
+  "ratio": 8.002116649279081
+ },
+ "hill-climb D=5, 40% fails|100": {
+  "reject": 0.988,
+  "ratio": 3.53873387291824
+ }
+}
