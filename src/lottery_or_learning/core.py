@@ -1,4 +1,4 @@
-"""Exact tests of "is this search learning, or drawing lottery tickets?"
+"""Tests of "is this search learning, or drawing lottery tickets?"
 
 Null 1 (the lottery, `lottery_test`, one run): the scores are exchangeable, i.e. every ordering
 of the observed scores was equally likely. I.i.d. draws from ANY distribution
@@ -11,12 +11,13 @@ upside down would be equally likely. Rejecting null 1 alone is NOT evidence of
 learning, because plain drift rejects it too.
 """
 from __future__ import annotations
+import itertools
 import math
 from dataclasses import dataclass
 import numpy as np
 
 __all__ = ["record_flags", "record_probs", "poisson_binomial_pmf", "lottery_test",
-           "p_new_best", "p_second_part_wins", "fit_theta", "LotteryResult", "drift_test", "DriftResult"]
+           "p_new_best", "p_second_part_wins", "fit_theta", "LotteryResult", "drift_test", "DriftResult", "split_records"]
 
 
 def record_flags(scores) -> np.ndarray:
@@ -96,28 +97,50 @@ def fit_theta(flags, prior_sd: float = 1.0) -> float:
     return float(np.exp(g[ll.argmax()]))
 
 
+def split_records(scores) -> float:
+    """Expected number of records if ties were broken at random.
+
+    A score that equals the running best, as its k-th copy, counts 1/k.
+    Without ties this is the ordinary number of records.
+    """
+    best, copies, total = -math.inf, 0, 0.0
+    for v in np.asarray(scores, float):
+        if v > best:
+            best, copies, total = v, 1, total + 1
+        elif v == best:
+            copies += 1
+            total += 1 / copies
+    return total
+
+
 @dataclass
 class DriftResult:
     runs: int
-    bests: int
-    worsts: int
-    p: float  # P(this large an excess of bests over worsts | no direction)
+    bests: int    # strict new bests, first try included
+    worsts: int   # strict new worsts, first try included
+    excess: float  # bests - worsts with ties split fairly; this is what is tested
+    p: float      # one-sided: P(this large an excess of bests | no direction)
 
 
-def drift_test(runs) -> DriftResult:
-    """Exact sign-flip test on (new bests - new worsts), summed over runs.
+def drift_test(runs, draws: int = 100_000, seed: int = 0) -> DriftResult:
+    """Sign-flip test on (bests - worsts), ties split fairly, summed over runs.
 
-    Drop failed evaluations first: a pile of identical floor scores hides worsts.
-    Needs several runs; with k runs p cannot go below 2**-k.
+    Exact enumeration up to 16 runs, otherwise `draws` random sign flips (fixed
+    seed). Drop failed evaluations first. With k runs p cannot go below 2**-k.
+
+    Assumes that without selection a run would be as likely to go up as down.
+    It false-alarms when undirected change itself pushes scores up, e.g. when
+    runs start next to a hard lower limit. It is conservative when most changes
+    are harmful. Raw counts must not be tested directly: ties at the bottom hide
+    worsts and make even a pure lottery look directed.
     """
-    q = [(int(record_flags(x).sum()), int(record_flags(-np.asarray(x, float)).sum())) for x in runs]
-    pmf = {0: 1.0}
-    for b, w in q:
-        new = {}
-        for v, p in pmf.items():
-            for d in (b - w, w - b):
-                new[v + d] = new.get(v + d, 0.0) + p / 2
-        pmf = new
-    total = sum(b - w for b, w in q)
-    return DriftResult(len(q), sum(b for b, _ in q), sum(w for _, w in q),
-                       min(1.0, sum(p for v, p in pmf.items() if v >= total)))
+    runs = [np.asarray(x, float) for x in runs]
+    d = np.array([split_records(x) - split_records(-x) for x in runs])
+    if len(d) <= 16:
+        signs = np.array(list(itertools.product((1, -1), repeat=len(d))))
+        p = float(np.mean(signs @ d >= d.sum() - 1e-9))
+    else:
+        signs = np.random.default_rng(seed).choice([-1, 1], (draws, len(d)))
+        p = float((np.sum(signs @ d >= d.sum() - 1e-9) + 1) / (draws + 1))
+    return DriftResult(len(d), sum(int(record_flags(x).sum()) for x in runs),
+                       sum(int(record_flags(-x).sum()) for x in runs), float(d.sum()), p)

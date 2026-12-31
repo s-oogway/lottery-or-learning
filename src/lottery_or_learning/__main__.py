@@ -74,7 +74,8 @@ def main(argv=None):
     d = drift_test(runs)
     print(f"Drift test:   {d.bests} new bests against {d.worsts} new worsts, p = {d.p:.3g}.")
     if d.p < .05:
-        print("=> The search moves in the right direction, beyond luck and beyond undirected drift.")
+        print("=> The search moves in the right direction, beyond luck and beyond aimless drift.")
+        print("   Not valid if runs start next to a hard lower limit, or if the evaluator changed during the run.")
     else:
         print("=> No sign of direction. Check that scores actually reach the part that picks what to try next.")
 

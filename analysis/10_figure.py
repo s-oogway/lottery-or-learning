@@ -1,14 +1,14 @@
-"""README figure: new bests and new worsts, each relative to a lottery. Values: results/drift_null.json, exact p from results/stress.json (run 11 and 12 first)."""
+"""README figure: new bests and new worsts, each relative to a lottery. Values: results/drift_null.json and results/stress.json (run 11 and 12 first)."""
 from common import *; import json, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 INK,INK2,GRID,BLUE,ORANGE="#191919","#666666","#e7e7e7","#257de0","#f47230"
 J=json.load(open(ROOT/"results/drift_null.json")); X=json.load(open(ROOT/"results/stress.json"))
-for k in J["real"]: J["real"][k]["p"]=X[k+" | all"]["drift_p"] if k+" | all" in X else J["real"][k]["p"]   # exact instead of sampled
 R=J["real"]; C=J["causal"]; ps=lambda p:"p < .001" if p<.001 else f"p = {p:.3f}" if p<.1 else f"p = {p:.2f}"
+R["clean"]=X["autoresearch, clean | all"]; R["clean"]["ratio_best"]=X["autoresearch, clean | all"]["ratio"]; R["clean"]["ratio_worst"]=X["autoresearch, clean | all"]["ratio_worst"]
 g=lambda k:(R[k]["ratio_best"],R[k]["ratio_worst"],R[k]["p"]); c=lambda k:(C[k]["ratio_best"],C[k]["ratio_worst"],C[k]["p"])
-rows=[("h","Real runs, no known fault"),("Autoresearch logs on GitHub",79,g("autoresearch")),("GEPA",28,g("EvoTrace gepa_native")),("ShinkaEvolve (FrugalEvo logs)",46,g("FrugalEvo ShinkaEvolve (working)")),("OpenEvolve",39,g("EvoTrace openevolve_native")),("EvoX",26,g("EvoTrace evox")),
+rows=[("h","Real runs, no known fault"),("Autoresearch logs on GitHub",51,g("clean")),("GEPA",28,g("EvoTrace gepa_native")),("ShinkaEvolve (FrugalEvo logs)",46,g("FrugalEvo ShinkaEvolve (working)")),("OpenEvolve",39,g("EvoTrace openevolve_native")),("EvoX",26,g("EvoTrace evox")),
  ("h","Real runs, feedback cut by the bridge bug"),("ShinkaEvolve (EvoTrace)",17,g("EvoTrace shinkaevolve")),
  ("h","Our controlled test, toy task and no LLM"),("ShinkaEvolve, bug fixed",20,c("patched")),("ShinkaEvolve, as shipped",20,c("asis"))]
-assert [R[k]["runs"] for k in ("autoresearch","EvoTrace gepa_native","FrugalEvo ShinkaEvolve (working)","EvoTrace openevolve_native","EvoTrace evox","EvoTrace shinkaevolve")]==[79,28,46,39,26,17]
+assert [R[k]["runs"] for k in ("clean","EvoTrace gepa_native","FrugalEvo ShinkaEvolve (working)","EvoTrace openevolve_native","EvoTrace evox","EvoTrace shinkaevolve")]==[51,28,46,39,26,17]
 plt.rcParams.update({"font.family":["Arial","DejaVu Sans"],"font.size":10,"text.color":INK})
 fig,ax=plt.subplots(figsize=(9.2,5.2),facecolor="white"); y=0; ticks=[]
 for r in rows:

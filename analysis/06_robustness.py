@@ -1,10 +1,10 @@
 """EXPLORATORY checks, chosen after seeing D1/D2."""
 import json; from common import *
 rng=np.random.default_rng(0); out={}
-d=pd.read_csv(ROOT/"data/evotrace_scores.csv"); d["key"]=d.backend+"/"+d.run
+d=pd.read_csv(ROOT/"data/evotrace_scores.csv",float_precision="round_trip"); d["key"]=d.backend+"/"+d.run
 q=d[(d.migrant==0)&d.score.notna()&(d.seed==0)]
 E={k:g.score.to_numpy(float) for k,g in q.groupby("key") if usable(g.score.to_numpy(float))}
-a=pd.read_csv(ROOT/"data/autoresearch_scores.csv"); A={k:g.neg_val_bpb.to_numpy(float) for k,g in a.groupby("log")}
+a=pd.read_csv(ROOT/"data/autoresearch_scores.csv",float_precision="round_trip"); A={k:g.neg_val_bpb.to_numpy(float) for k,g in a.groupby("log")}
 def theta_ci(runs):
     """pooled theta (MLE) with cluster bootstrap over runs. Ties make this conservative (theta<1 possible under the lottery)."""
     F=[record_flags(x) for x in runs.values()]; g=np.linspace(-3,4,701); t=np.exp(g)

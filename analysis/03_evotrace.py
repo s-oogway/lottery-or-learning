@@ -1,5 +1,5 @@
 import json; from common import *
-d=pd.read_csv(ROOT/"data/evotrace_scores.csv"); d["key"]=d.backend+"/"+d.run
+d=pd.read_csv(ROOT/"data/evotrace_scores.csv",float_precision="round_trip"); d["key"]=d.backend+"/"+d.run
 def get(d,seed=False,drop_fail=False):
     q=d[(d.migrant==0)&d.score.notna()]
     if not seed: q=q[q.seed==0]

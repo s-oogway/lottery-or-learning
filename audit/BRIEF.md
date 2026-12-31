@@ -26,3 +26,6 @@ Do not change these files. Put your own scripts in `work/`. Do not post, push or
 
 ## Report
 Start with the verdict on its own line. Then list each problem, worst first: what is wrong, your evidence (file and line, or the numbers you computed), and the exact change needed. Then list what you checked and found correct, with your own numbers. Then list what you could not check. Do not claim to have run anything you did not run.
+
+## Second round
+An earlier audit is in `repo/audit/NEON-AUDIT-1.md` (verdict: FAIL). The project has been changed since. Do the full audit above again on the current version, under the same verdict rule. Also state for each of the eight earlier problems whether it is fixed, and look for new mistakes that the fixes introduced. Do not pass it just because it responded to criticism.

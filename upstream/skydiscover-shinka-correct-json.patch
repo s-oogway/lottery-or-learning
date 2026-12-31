@@ -1,8 +1,8 @@
 diff --git a/skydiscover/optimize/extras/external/shinkaevolve_backend.py b/skydiscover/optimize/extras/external/shinkaevolve_backend.py
-index 64454c9..8c1e0cc 100644
+index 64454c9..1be833c 100644
 --- a/skydiscover/optimize/extras/external/shinkaevolve_backend.py
 +++ b/skydiscover/optimize/extras/external/shinkaevolve_backend.py
-@@ -185,7 +185,9 @@ async def run(
+@@ -185,14 +185,16 @@ async def run(
  
      # ShinkaEvolve runs the evaluator as a CLI subprocess:
      #   python evaluate.py --program_path X --results_dir Y
@@ -13,12 +13,27 @@ index 64454c9..8c1e0cc 100644
      # SkyDiscover evaluators are just a function: evaluate(path) -> dict.
      # Bridge the gap by appending a CLI wrapper.
      if "__main__" not in eval_str:
-@@ -201,6 +203,10 @@ if __name__ == "__main__":
+         eval_str += """
+ 
+ if __name__ == "__main__":
+-    import argparse, json, os
++    import argparse, json, math, os
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--program_path", required=True)
+     parser.add_argument("--results_dir", required=True)
+@@ -201,6 +203,17 @@ if __name__ == "__main__":
      result = evaluate(args.program_path)
      with open(os.path.join(args.results_dir, "metrics.json"), "w") as f:
          json.dump(result, f)
 +    error = result.get("error")
-+    correct = not error and result.get("validity", 1.0) > 0
++    score = result.get("combined_score")
++    validity = result.get("validity")
++    correct = (
++        not error
++        and isinstance(score, (int, float))
++        and math.isfinite(score)
++        and (validity is None or validity > 0)
++    )
 +    with open(os.path.join(args.results_dir, "correct.json"), "w") as f:
 +        json.dump({"correct": bool(correct), "error": str(error) if error else None}, f)
  """
