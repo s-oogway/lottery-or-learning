@@ -22,7 +22,7 @@ Most public runs do more than draw tickets. ShinkaEvolve inside EvoTrace did not
 
 We committed a [pre-registration](notes/02%20Preregistration.md) before computing any record statistic on real data, inspecting only row counts, distinct-value counts, field names, and seed or migration structure. A *pre-registered* analysis specifies tests and predictions in advance; everything added after seeing the main results is *exploratory*.
 
-All p-values are one-sided (testing one direction only) and uncorrected for multiple comparisons, except for two-sided checks (testing either direction) on H2 and the controlled causal test. Before running on real data, we verified that our primary test had *size* (null false-positive rate) <= 5% and *power* (detection rate on a plain hill-climber at N = 100 tries) >= 50%, achieving size <= 4.7% and power >= 98%.
+All p-values are one-sided (testing one direction only) and uncorrected for multiple comparisons, except for two-sided checks (testing either direction) on H2, H4 and the controlled causal test. Before running on real data, we verified that our primary test had *size* (null false-positive rate) <= 5% and *power* (detection rate on a plain hill-climber at N = 100 tries) >= 50%, achieving size <= 4.7% and power >= 98%.
 
 ### Data and Inclusion Rules
 
