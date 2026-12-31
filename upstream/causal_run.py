@@ -1,7 +1,7 @@
 """One evolution run of the real ShinkaEvolve (commit 642664d) through SkyDiscover's evaluator bridge.
 A local stub replaces the LLM: it perturbs every number in PARAMS by N(0,.15), identically in both arms.
 usage: causal_run.py <bridge .py file> <arm> <seed> <generations> <outdir>"""
-import ast,sys,json,re,random,threading,asyncio,sqlite3,http.server,time,os,pathlib,logging
+import glob,ast,sys,json,re,random,threading,asyncio,sqlite3,http.server,time,os,pathlib,logging
 bridge_file,arm,seed,gens,out=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
 rnd=random.Random(1000+seed); lock=threading.Lock(); D=10
 class H(http.server.BaseHTTPRequestHandler):
@@ -32,8 +32,18 @@ evo=EvolutionConfig(num_generations=gens,results_dir=out,job_type="local",langua
 # database settings = SkyDiscover's shinkaevolve_default.yaml
 db=DatabaseConfig(num_islands=5,archive_size=20,parent_selection_strategy="weighted",parent_selection_lambda=10.0,elite_selection_ratio=.3,num_archive_inspirations=4,num_top_k_inspirations=2,migration_interval=5,migration_rate=.1,island_elitism=True)
 r=AsyncEvolutionRunner(evo_config=evo,job_config=LocalJobConfig(eval_program_path=ev),db_config=db,init_program_str=PROG.replace("@@",json.dumps([0.0]*D)),evaluate_str=EVAL+br,verbose=True)
+# This version stalls for minutes at the end re-requesting a few lost async jobs, so stop at
+# KEEP evaluations (same rule in both arms) and keep the first KEEP by generation.
+KEEP=int(gens*.9)
+def rows():
+    c=sqlite3.connect(f"file:{glob.glob(out+'/*.sqlite')[0]}?mode=ro",uri=True); q=c.execute("select generation,combined_score,correct from programs where generation>0 order by generation,timestamp").fetchall(); c.close(); return q
+def watch():
+    while True:
+        time.sleep(.5)
+        try: q=rows()
+        except Exception: continue
+        if len(q)>=KEEP:
+            q=q[:KEEP]; rp=open(os.path.join(out,"evolution_run.log"),errors="replace").read().count("Randomly sampled incorrect")
+            json.dump(dict(arm=arm,seed=seed,scores=[x[1] for x in q],correct=sum(bool(x[2]) for x in q),n=len(q),random_parent_msgs=rp),open(os.path.join(out,"run.json"),"w")); os._exit(0)
+threading.Thread(target=watch,daemon=True).start()
 asyncio.run(r.run())
-P=[p for p in r.db.get_all_programs()]; P.sort(key=lambda p:(p.generation,p.timestamp))
-s=[p.combined_score for p in P if p.generation>0]
-json.dump(dict(arm=arm,seed=seed,scores=s,correct=sum(bool(p.correct) for p in P),n=len(P)),open(os.path.join(out,"run.json"),"w"))
-print("DONE",arm,seed,len(s),"correct",sum(bool(p.correct) for p in P),"best",max(s)); os._exit(0)

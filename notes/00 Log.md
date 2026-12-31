@@ -19,3 +19,4 @@ See [[01 Candidates]].
 - 14:34 Starting causal test: real ShinkaEvolve, stub mutator instead of an LLM (free), with vs without correct.json.
 - 14:45 Causal test: smoke test works (as shipped 19/19 random parents; patched 0). Plan and predictions committed, 40 runs started.
 - 14:47 Checked an independent project (chchenhui/frugalevo) suspecting the same bug. **Suspicion wrong**: its ShinkaEvolve runs are healthy (programs accepted, almost no random parents). Using it as a positive control instead. Prediction before computing: ratio > 1.3.
+- 14:48 Deviation in causal test: runs stall at ~95/100 on lost async jobs, so both arms stop at 90 evaluations. Changed before any result was looked at; partial outputs deleted.
