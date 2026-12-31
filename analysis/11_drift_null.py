@@ -42,4 +42,8 @@ F=pd.read_csv(ROOT/"data/frugalevo_shinka_scores.csv",**kw); F=F[F.correct.astyp
 out["real"]["FrugalEvo ShinkaEvolve (working)"]=summ([x for x in (g.score.to_numpy(float) for _,g in F.groupby("log")) if usable(x)])
 A=grp("data/autoresearch_scores.csv","neg_val_bpb",-1e8); out["real"]["autoresearch"]=summ(list(A.values()))
 print("REAL"); [print(f"  {k:34s}",{a:(round(b,4) if isinstance(b,float) else b) for a,b in v.items()}) for k,v in out["real"].items()]
+D=json.load(open(ROOT/"data/causal_runs.json")); out["causal"]={}
+for a in ("asis","patched"):
+    X=[np.array(q["scores"]) for q in D if q["arm"]==a]; t=drift_test(X)
+    out["causal"][a]=dict(ratio_best=t.bests/sum(lottery_test(x).expected for x in X),ratio_worst=t.worsts/sum(lottery_test(-x).expected for x in X),p=t.p)
 json.dump(out,open(ROOT/"results/drift_null.json","w"),indent=1,default=float)

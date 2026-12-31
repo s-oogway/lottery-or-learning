@@ -28,3 +28,4 @@ See [[01 Candidates]].
 - 14:56 **Causal test done** (20 seeds x 2 arms, 90 evaluations each). As shipped: 0/1800 programs accepted, ratio 1.18, 2/20 reject. With correct.json: 1800/1800 accepted, ratio 2.31, 19/20 reject, final best higher in 20/20 seeds. Primary p = 1e-5. Predictions held, except "near 1" was 1.18 (p=.018), which is what unselected drift looks like.
 - 14:57 Stress test: drift result survives dropping the first 25% (3 working EvoTrace backends p=.0003; EvoX alone does not, p=.68) and dropping level-shift logs. **New, exploratory:** in the second half those backends show no direction (388 bests, 390 worsts, p=.54); autoresearch still does (539 vs 291).
 - 14:57 Wrote README, Findings, tool, upstream drafts. Nothing posted outside the private repo. See [[Findings]].
+- 14:58 Clean-clone check failed on the figure: causal values had been added by hand. Moved into script 11.
