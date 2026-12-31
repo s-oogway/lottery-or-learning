@@ -31,3 +31,4 @@ See [[01 Candidates]].
 - 14:58 Clean-clone check failed on the figure: causal values had been added by hand. Moved into script 11.
 - 14:59 Fresh clone from GitHub: tests pass, all offline scripts rerun with identical outputs (see commit).
 - 15:05 Owner asked for an outside audit by Gemini Neon (Antigravity), and if it passes, for Neon to write the official documents. Brief and pass rule committed before the audit: `audit/BRIEF.md`.
+- 15:20 **Neon audit 1: FAIL.** Verbatim in `audit/NEON-AUDIT-1.md`, its scripts in `audit/neon-scripts-1/`. Worst: the drift test mishandles ties; the second-half EvoTrace claim pools two opposite effects; the patch would accept NaN scores. Bug, 18 runs and all numbers confirmed. Checking each point before changing anything.
