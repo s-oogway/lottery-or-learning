@@ -1,9 +1,14 @@
 """Exact tests of "is this search learning, or drawing lottery tickets?"
 
-Null hypothesis (the lottery): the scores are exchangeable, i.e. every ordering
+Null 1 (the lottery, `lottery_test`, one run): the scores are exchangeable, i.e. every ordering
 of the observed scores was equally likely. I.i.d. draws from ANY distribution
 satisfy this. Higher score = better. A *record* is a score strictly greater
 than every earlier score.
+
+Null 2 (undirected drift, `drift_test`, several runs): scores may depend on each
+other, e.g. children inherit a random parent's score, but turning every score
+upside down would be equally likely. Rejecting null 1 alone is NOT evidence of
+learning, because plain drift rejects it too.
 """
 from __future__ import annotations
 import math
@@ -11,7 +16,7 @@ from dataclasses import dataclass
 import numpy as np
 
 __all__ = ["record_flags", "record_probs", "poisson_binomial_pmf", "lottery_test",
-           "p_new_best", "p_second_part_wins", "fit_theta", "LotteryResult"]
+           "p_new_best", "p_second_part_wins", "fit_theta", "LotteryResult", "drift_test", "DriftResult"]
 
 
 def record_flags(scores) -> np.ndarray:
@@ -89,3 +94,30 @@ def fit_theta(flags, prior_sd: float = 1.0) -> float:
     t = np.exp(g)[:, None]
     ll = np.where(f, np.log(t / (t + i)), np.log(i / (t + i))).sum(1) - g**2 / (2 * prior_sd**2)
     return float(np.exp(g[ll.argmax()]))
+
+
+@dataclass
+class DriftResult:
+    runs: int
+    bests: int
+    worsts: int
+    p: float  # P(this large an excess of bests over worsts | no direction)
+
+
+def drift_test(runs) -> DriftResult:
+    """Exact sign-flip test on (new bests - new worsts), summed over runs.
+
+    Drop failed evaluations first: a pile of identical floor scores hides worsts.
+    Needs several runs; with k runs p cannot go below 2**-k.
+    """
+    q = [(int(record_flags(x).sum()), int(record_flags(-np.asarray(x, float)).sum())) for x in runs]
+    pmf = {0: 1.0}
+    for b, w in q:
+        new = {}
+        for v, p in pmf.items():
+            for d in (b - w, w - b):
+                new[v + d] = new.get(v + d, 0.0) + p / 2
+        pmf = new
+    total = sum(b - w for b, w in q)
+    return DriftResult(len(q), sum(b for b, _ in q), sum(w for _, w in q),
+                       min(1.0, sum(p for v, p in pmf.items() if v >= total)))

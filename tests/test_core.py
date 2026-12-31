@@ -41,9 +41,31 @@ class CLI(unittest.TestCase):
     def test_minimize_crash_and_baseline(self):
         t = "id\tloss\n" + "\n".join(f"{i}\t{v}" for i, v in enumerate([9, 5, 0, 4, 6, "crash", 3, 7]))
         o = self.run_cli(t, "--column", "loss", "--minimize", "--fail-at-or-below", "0")
-        self.assertIn("evaluations        7   (2 failed)", o); self.assertIn("new bests          3 ", o)
+        self.assertIn("evaluations 7 (2 failed), new bests 3,", o); self.assertIn("cannot tell learning from drift", o)
     def test_censored_log_warns(self):
         o = self.run_cli("s\n" + "\n".join(map(str, range(30))), "--column", "s"); self.assertIn("WARNING", o)
+
+class Drift(unittest.TestCase):
+    def test_exact_against_enumeration(self):
+        import itertools
+        from lottery_or_learning import drift_test
+        rng = np.random.default_rng(3); runs = [rng.normal(size=12) + .2 * np.arange(12) for _ in range(6)]
+        n = lambda x: sum(v > max(x[:i], default=-np.inf) for i, v in enumerate(x))
+        d = [n(x) - n(-x) for x in runs]
+        brute = np.mean([sum(a * b for a, b in zip(s, d)) >= sum(d) for s in itertools.product((1, -1), repeat=6)])
+        self.assertAlmostEqual(drift_test(runs).p, brute)
+    def test_drift_is_not_learning(self):
+        """no selection: the lottery test is fooled, the drift test is not"""
+        from lottery_or_learning import drift_test
+        rng = np.random.default_rng(4)
+        def tree():
+            x = [0.]
+            for _ in range(100): x.append(x[rng.integers(len(x))] + rng.normal())
+            return np.array(x[1:])
+        p, fooled = [], []
+        for _ in range(150):
+            R = [tree() for _ in range(10)]; p.append(drift_test(R).p < .05); fooled += [lottery_test(x).p_more < .05 for x in R]
+        self.assertLess(np.mean(p), .10); self.assertGreater(np.mean(fooled), .15)
 
 if __name__ == "__main__":
     unittest.main()

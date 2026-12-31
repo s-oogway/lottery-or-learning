@@ -1,0 +1,118 @@
+{
+ "synthetic": {
+  "lottery": {
+   "drift_reject": 0.06666666666666667,
+   "lottery_reject": 0.05383333333333333,
+   "ratio": 1.0063852076020585
+  },
+  "random parent": {
+   "drift_reject": 0.03,
+   "lottery_reject": 0.26466666666666666,
+   "ratio": 1.406523169338675
+  },
+  "random parent, harmful skew": {
+   "drift_reject": 0.0,
+   "lottery_reject": 0.0085,
+   "ratio": 0.8103323858165412
+  },
+  "last parent": {
+   "drift_reject": 0.056666666666666664,
+   "lottery_reject": 0.571,
+   "ratio": 2.1961643035606784
+  },
+  "best parent": {
+   "drift_reject": 1.0,
+   "lottery_reject": 1.0,
+   "ratio": 9.788664855667758
+  },
+  "best parent, harmful skew": {
+   "drift_reject": 1.0,
+   "lottery_reject": 1.0,
+   "ratio": 4.872050777242555
+  }
+ },
+ "real": {
+  "EvoTrace evox": {
+   "runs": 26,
+   "ratio_best": 1.3346146695086,
+   "ratio_worst": 1.02582385469924,
+   "mean_diff": 1.2692307692307692,
+   "p": 0.04609769511524424,
+   "mean_adj": 1.437278200486233,
+   "p_adj": 0.023948802559872008,
+   "lottery_reject": 0.23076923076923078
+  },
+  "EvoTrace gepa_native": {
+   "runs": 28,
+   "ratio_best": 1.982042048924781,
+   "ratio_worst": 0.7796988631412823,
+   "mean_diff": 5.214285714285714,
+   "p": 9.99950002499875e-05,
+   "mean_adj": 5.389937134900378,
+   "p_adj": 4.999750012499375e-05,
+   "lottery_reject": 0.4642857142857143
+  },
+  "EvoTrace openevolve_native": {
+   "runs": 39,
+   "ratio_best": 1.454051747670666,
+   "ratio_worst": 0.8326826854057957,
+   "mean_diff": 2.4871794871794872,
+   "p": 0.00044997750112494374,
+   "mean_adj": 2.895275343685733,
+   "p_adj": 9.99950002499875e-05,
+   "lottery_reject": 0.3333333333333333
+  },
+  "EvoTrace shinkaevolve": {
+   "runs": 17,
+   "ratio_best": 0.9370956907509345,
+   "ratio_worst": 0.9625317207326182,
+   "mean_diff": 0.17647058823529413,
+   "p": 0.4262786860656967,
+   "mean_adj": -0.12464623889320153,
+   "p_adj": 0.5729713514324284,
+   "lottery_reject": 0.0
+  },
+  "EvoTrace, 3 working backends": {
+   "runs": 93,
+   "ratio_best": 1.5752028533337077,
+   "ratio_worst": 0.8715213910552767,
+   "mean_diff": 2.967741935483871,
+   "p": 4.999750012499375e-05,
+   "mean_adj": 3.2387442085332916,
+   "p_adj": 4.999750012499375e-05,
+   "lottery_reject": 0.34408602150537637
+  },
+  "FrugalEvo ShinkaEvolve (working)": {
+   "runs": 46,
+   "ratio_best": 1.5353696337287448,
+   "ratio_worst": 0.7677514608997468,
+   "mean_diff": 3.0869565217391304,
+   "p": 4.999750012499375e-05,
+   "mean_adj": 3.0016688772412783,
+   "p_adj": 4.999750012499375e-05,
+   "lottery_reject": 0.32608695652173914
+  },
+  "autoresearch": {
+   "runs": 79,
+   "ratio_best": 3.1810018929702215,
+   "ratio_worst": 0.7591309915363621,
+   "mean_diff": 11.987341772151899,
+   "p": 4.999750012499375e-05,
+   "mean_adj": 12.00212656448168,
+   "p_adj": 4.999750012499375e-05,
+   "lottery_reject": 0.7721518987341772
+  }
+ },
+ "causal": {
+  "asis": {
+   "ratio_best": 1.1805049981277806,
+   "ratio_worst": 1.4559561643575962,
+   "p": 0.9635009765625
+  },
+  "patched": {
+   "ratio_best": 2.3118222880002373,
+   "ratio_worst": 0.7476531654809278,
+   "p": 9.5367431640625e-07
+  }
+ }
+}

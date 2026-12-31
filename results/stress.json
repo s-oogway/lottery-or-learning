@@ -1,0 +1,194 @@
+{
+ "EvoTrace evox | all": {
+  "runs": 26,
+  "lottery_reject": 6,
+  "ratio": 1.3346146695086,
+  "bests": 162,
+  "worsts": 129,
+  "drift_p": 0.044766783714294434
+ },
+ "EvoTrace evox | drop first 25%": {
+  "runs": 25,
+  "lottery_reject": 2,
+  "ratio": 1.0320270777562213,
+  "bests": 115,
+  "worsts": 122,
+  "drift_p": 0.6778024435043335
+ },
+ "EvoTrace evox | drop first 50%": {
+  "runs": 24,
+  "lottery_reject": 1,
+  "ratio": 1.0797918153178292,
+  "bests": 106,
+  "worsts": 117,
+  "drift_p": 0.8501663208007812
+ },
+ "EvoTrace evox | drop level-shift logs": {
+  "runs": 25,
+  "lottery_reject": 6,
+  "ratio": 1.332458307706068,
+  "bests": 156,
+  "worsts": 127,
+  "drift_p": 0.06523716449737549
+ },
+ "EvoTrace gepa_native | all": {
+  "runs": 28,
+  "lottery_reject": 13,
+  "ratio": 1.9820420489247812,
+  "bests": 247,
+  "worsts": 101,
+  "drift_p": 1.6182661056518555e-05
+ },
+ "EvoTrace gepa_native | drop first 25%": {
+  "runs": 26,
+  "lottery_reject": 8,
+  "ratio": 1.5523645628099194,
+  "bests": 172,
+  "worsts": 109,
+  "drift_p": 0.0071868896484375
+ },
+ "EvoTrace gepa_native | drop first 50%": {
+  "runs": 25,
+  "lottery_reject": 5,
+  "ratio": 1.1841481155027525,
+  "bests": 116,
+  "worsts": 108,
+  "drift_p": 0.3508296012878418
+ },
+ "EvoTrace gepa_native | drop level-shift logs": {
+  "runs": 26,
+  "lottery_reject": 11,
+  "ratio": 1.886946626951238,
+  "bests": 220,
+  "worsts": 98,
+  "drift_p": 6.395578384399414e-05
+ },
+ "EvoTrace openevolve_native | all": {
+  "runs": 39,
+  "lottery_reject": 13,
+  "ratio": 1.454051747670666,
+  "bests": 258,
+  "worsts": 161,
+  "drift_p": 0.00029011641163378954
+ },
+ "EvoTrace openevolve_native | drop first 25%": {
+  "runs": 39,
+  "lottery_reject": 2,
+  "ratio": 1.2385018092861912,
+  "bests": 208,
+  "worsts": 150,
+  "drift_p": 1.7844606190919876e-05
+ },
+ "EvoTrace openevolve_native | drop first 50%": {
+  "runs": 38,
+  "lottery_reject": 3,
+  "ratio": 1.1008855216137048,
+  "bests": 166,
+  "worsts": 165,
+  "drift_p": 0.5
+ },
+ "EvoTrace openevolve_native | drop level-shift logs": {
+  "runs": 39,
+  "lottery_reject": 13,
+  "ratio": 1.454051747670666,
+  "bests": 258,
+  "worsts": 161,
+  "drift_p": 0.00029011641163378954
+ },
+ "EvoTrace shinkaevolve | all": {
+  "runs": 17,
+  "lottery_reject": 0,
+  "ratio": 0.9370956907509345,
+  "bests": 71,
+  "worsts": 68,
+  "drift_p": 0.43023681640625
+ },
+ "EvoTrace shinkaevolve | drop first 25%": {
+  "runs": 16,
+  "lottery_reject": 0,
+  "ratio": 0.929124693541011,
+  "bests": 65,
+  "worsts": 71,
+  "drift_p": 0.757080078125
+ },
+ "EvoTrace shinkaevolve | drop first 50%": {
+  "runs": 16,
+  "lottery_reject": 0,
+  "ratio": 0.8514964065574179,
+  "bests": 55,
+  "worsts": 73,
+  "drift_p": 0.972625732421875
+ },
+ "EvoTrace shinkaevolve | drop level-shift logs": {
+  "runs": 17,
+  "lottery_reject": 0,
+  "ratio": 0.9370956907509345,
+  "bests": 71,
+  "worsts": 68,
+  "drift_p": 0.43023681640625
+ },
+ "EvoTrace, 3 working backends | all": {
+  "runs": 93,
+  "lottery_reject": 32,
+  "ratio": 1.5752028533337077,
+  "bests": 667,
+  "worsts": 391,
+  "drift_p": 6.1951933118010605e-09
+ },
+ "EvoTrace, 3 working backends | drop first 25%": {
+  "runs": 90,
+  "lottery_reject": 12,
+  "ratio": 1.2686623106017103,
+  "bests": 495,
+  "worsts": 381,
+  "drift_p": 0.0003113552310033912
+ },
+ "EvoTrace, 3 working backends | drop first 50%": {
+  "runs": 87,
+  "lottery_reject": 9,
+  "ratio": 1.11842799595152,
+  "bests": 388,
+  "worsts": 390,
+  "drift_p": 0.5415328618182763
+ },
+ "EvoTrace, 3 working backends | drop level-shift logs": {
+  "runs": 90,
+  "lottery_reject": 30,
+  "ratio": 1.5421943421027284,
+  "bests": 634,
+  "worsts": 386,
+  "drift_p": 3.5583896433315576e-08
+ },
+ "autoresearch | all": {
+  "runs": 79,
+  "lottery_reject": 61,
+  "ratio": 3.181001892970222,
+  "bests": 1245,
+  "worsts": 298,
+  "drift_p": 5.773446051656766e-17
+ },
+ "autoresearch | drop first 25%": {
+  "runs": 77,
+  "lottery_reject": 47,
+  "ratio": 2.4081735215054243,
+  "bests": 877,
+  "worsts": 333,
+  "drift_p": 7.346517844053603e-12
+ },
+ "autoresearch | drop first 50%": {
+  "runs": 68,
+  "lottery_reject": 30,
+  "ratio": 1.7783319665770636,
+  "bests": 539,
+  "worsts": 291,
+  "drift_p": 2.0213890018750368e-09
+ },
+ "autoresearch | drop level-shift logs": {
+  "runs": 53,
+  "lottery_reject": 35,
+  "ratio": 2.9955048421395865,
+  "bests": 800,
+  "worsts": 232,
+  "drift_p": 1.6760286492001342e-09
+ }
+}
