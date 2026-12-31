@@ -18,3 +18,4 @@ See [[01 Candidates]].
 - 14:34 Robustness: D2 holds after dropping censored logs (76%) and with one random log per owner (69%, 30 owners). Shinka vs other backends on same problem+model: ratio gap 0.56, p=.005. A single 100-eval run only has 80% power when theta >= 2.9, so "not rejected" is not "proved lottery".
 - 14:34 Starting causal test: real ShinkaEvolve, stub mutator instead of an LLM (free), with vs without correct.json.
 - 14:45 Causal test: smoke test works (as shipped 19/19 random parents; patched 0). Plan and predictions committed, 40 runs started.
+- 14:47 Checked an independent project (chchenhui/frugalevo) suspecting the same bug. **Suspicion wrong**: its ShinkaEvolve runs are healthy (programs accepted, almost no random parents). Using it as a positive control instead. Prediction before computing: ratio > 1.3.
