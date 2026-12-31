@@ -17,3 +17,4 @@ See [[01 Candidates]].
 - 14:32 D2 run with frozen tests: 80 logs, 62 reject (78%), ratio 3.16, second half 1.75, H4 p=1e-4, H5 gain 0.32 [0.17, 0.44]. Suspicious: some logs list only kept experiments (31 records in 32 rows), which fakes learning; owners contribute many logs each. Stress-testing (exploratory from here).
 - 14:34 Robustness: D2 holds after dropping censored logs (76%) and with one random log per owner (69%, 30 owners). Shinka vs other backends on same problem+model: ratio gap 0.56, p=.005. A single 100-eval run only has 80% power when theta >= 2.9, so "not rejected" is not "proved lottery".
 - 14:34 Starting causal test: real ShinkaEvolve, stub mutator instead of an LLM (free), with vs without correct.json.
+- 14:45 Causal test: smoke test works (as shipped 19/19 random parents; patched 0). Plan and predictions committed, 40 runs started.
