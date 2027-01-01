@@ -19,4 +19,4 @@
 ## Next
 - Rerun a few EvoTrace ShinkaEvolve tasks with the fix and a real LLM (costs money).
 - Why do ALE runs stop improving? Would runs of 500+ tries look different?
-- Reported upstream 31 Dec 2026: [SkyDiscover issue 116](https://github.com/skydiscover-ai/skydiscover/issues/116), [EvoTrace discussion 1](https://huggingface.co/datasets/ZIB-IOL/EvoTrace/discussions/1). Watch for replies.
+- Reported upstream 31 Dec 2026: [SkyDiscover issue 116](https://github.com/skydiscover-ai/skydiscover/issues/116), [EvoTrace discussion 1](https://huggingface.co/datasets/ZIB-IOL/EvoTrace/discussions/1). A fix by someone else is open as [SkyDiscover pull request 117](https://github.com/skydiscover-ai/skydiscover/pull/117) (1 Jan 2027, not merged when checked); ours was not sent. Watch for replies.
