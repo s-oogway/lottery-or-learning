@@ -39,3 +39,4 @@ See [[01 Candidates]].
 - 15:48 Neon now writes README, REPORT and the EvoTrace note from the audited text.
 - 15:58 Neon wrote README, REPORT and the EvoTrace note. Fact check: every number and link matches the source. Its first REPORT labelled exploratory results as pre-registered and left out H1-H5 (my source text had left them out); Neon corrected it. I changed two things by hand: H4 is two-sided, and added the REPORT link and writing credit to the README.
 - 16:03 Owner approved sending the EvoTrace note. No earlier discussion on the dataset page. The Hugging Face connector can't open discussions, so waiting for the owner to sign in at huggingface.co in the browser pane. Not sent yet.
+- 16:08 EvoTrace note posted on the owner's go-ahead, from pelican88: https://huggingface.co/datasets/ZIB-IOL/EvoTrace/discussions/1. Text identical to the draft; checked through the public API.

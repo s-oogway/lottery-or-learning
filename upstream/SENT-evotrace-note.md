@@ -1,4 +1,4 @@
-> Draft. Not posted.
+> Posted 31 Dec 2026: https://huggingface.co/datasets/ZIB-IOL/EvoTrace/discussions/1
 
 Score-based selection was disabled in all 18 ShinkaEvolve runs (upstream bridge bug)
 
