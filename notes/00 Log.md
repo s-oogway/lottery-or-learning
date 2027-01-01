@@ -43,3 +43,4 @@ See [[01 Candidates]].
 - 16:10 Owner asked for their Gmail on the commits. The global git config had an old address that GitHub does not link to s-oogway. Rewrote the author and committer email on the 22 existing commits; files, dates and messages unchanged (compared all 22). Commit hashes changed, so hashes quoted from before now differ.
 - 16:15 Checked the files and full history for secrets and personal details, and ran the tests from a fresh clone: all fine. Owner approved making the repo public.
 - 16:16 Repo is public. Linked it from the SkyDiscover issue on the owner's go-ahead: https://github.com/skydiscover-ai/skydiscover/issues/116#issuecomment-8268841222
+- 16:44 Pull request prepared (fix plus a 7-case test, commit d4b0430 in a local SkyDiscover clone), not opened: their rules want the submitter to have read every line first. Owner's review of the whole project: disappointed, hoped for something actually impressive.
